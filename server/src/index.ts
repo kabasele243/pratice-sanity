@@ -5,6 +5,7 @@ import sportsRouter from './routes/sports'
 import matchesRouter from './routes/matches'
 import betsRouter from './routes/bets'
 import walletRouter from './routes/wallet'
+import screensRouter from './routes/screens'
 import {startLiveSimulator} from './lib/liveSimulator'
 
 dotenv.config()
@@ -20,6 +21,7 @@ app.use('/api/sports', sportsRouter)
 app.use('/api/matches', matchesRouter)
 app.use('/api/bets', betsRouter)
 app.use('/api/wallet', walletRouter)
+app.use('/api/screens', screensRouter)
 
 app.get('/api/health', (_req, res) => {
   res.json({status: 'ok', timestamp: new Date().toISOString()})

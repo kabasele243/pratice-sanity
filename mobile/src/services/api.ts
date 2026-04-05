@@ -134,3 +134,33 @@ export const placeBet = (payload: {
   odds: number
   stake: number
 }) => api.post<Bet>('/bets', payload).then((r) => r.data)
+
+// ── SDUI Types ───────────────────────────────────────────────────────────────
+
+export type SDUIComponentType = 'BALANCE_BANNER' | 'SECTION_HEADER' | 'MATCH_CARD' | 'SPORT_FILTER'
+
+export interface ComponentStyles {
+  backgroundColor?: string
+  borderRadius?: number
+  padding?: number
+  marginBottom?: number
+}
+
+export interface ComponentObject<TData = Record<string, unknown>> {
+  type: SDUIComponentType
+  styles: ComponentStyles
+  data: TData
+  actions: {
+    onPress?: {
+      type: 'navigate'
+      route: string
+    }
+  }
+}
+
+export type ScreenPayload = ComponentObject[]
+
+// ── SDUI API calls ───────────────────────────────────────────────────────────
+
+export const getScreen = (route: string) =>
+  api.get<ScreenPayload>(`/screens/${route}`).then((r) => r.data)

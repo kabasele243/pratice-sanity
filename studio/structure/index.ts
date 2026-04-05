@@ -68,4 +68,11 @@ export const structure: StructureResolver = (S) =>
       S.listItem()
         .title('Teams')
         .child(S.documentTypeList('team').title('Teams')),
+
+      S.divider(),
+
+      // --- SDUI Screens ---
+      S.listItem()
+        .title('Screens')
+        .child(S.documentTypeList('screen').title('Screens')),
     ])
